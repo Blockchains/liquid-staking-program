@@ -19,6 +19,7 @@ idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build", "anchor-spl/token_
 anchor-debug = []
 custom-heap = []
 custom-panic = []
+solcollege-devnet = []
 
 [profile.release]
 overflow-checks = true

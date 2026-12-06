@@ -1,0 +1,16 @@
+{
+ "program": "2TxjisCZWZTD2puV7TW9f1y33vC36MmAD2sAMyVsGK6j",
+ "state": "F5XM3QKYBsrs8fpEPcLr9TfExa4RoZ83f6YFwmfaN1U6",
+ "stakeList": "4WitthyLVpsKcXqvRSjcaBT9ismDcWhMksTNzE6CjJcc",
+ "validatorList": "27JwEUpewmqZpQUY5HGwFw8ubLF7BBUXjdfouJZr59gK",
+ "msolMint": "HVH7ZqguCxM1RmeoxTXz6hSSMgvF5FPX7dxXMycDGbCh",
+ "lpMint": "GsLgG7nvyxaaY1FLdBaHfxG3muQYBAouEprDs2kxZg9F",
+ "msolLeg": "FLbqCVfiE4fi9As2PNdhXwd9BMviBDckZtAtWg43Kdhh",
+ "reserve": "heP77X4R3z6Q4hBvQ3rfhpWpx7AbcqLXmrCUQ1zSb19",
+ "solLeg": "G1rMG1WNBubgdbB7CwdV4ZddYiTpsYQ49hRBnUYSLaLz",
+ "msolMintAuthority": "3fwbZS3TrECbKcWGbU2AXud63BS1WBfipTWoF3ckpqMU",
+ "lpMintAuthority": "FDx1YoTJneGDcZogti63whRj3zVAju2yKBGW3qiz25oJ",
+ "msolLegAuthority": "x96xDqsmLadDb5C9covKjvoGpLzwtaguiYj8Rvwttbs",
+ "treasuryMsol": "9D9Xx6FUENBkRidgiRmN7EUR8u9jkZF33F4Ln3kitq54",
+ "validatorVote": "vgcDar2pryHvMgPkKaZfh8pQy4BJxv7SpwUG7zinWjG"
+}

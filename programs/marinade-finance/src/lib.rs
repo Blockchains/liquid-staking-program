@@ -18,7 +18,11 @@ use instructions::*;
 use solana_security_txt::security_txt;
 pub use state::State;
 
+#[cfg(not(feature = "solcollege-devnet"))]
 declare_id!("MarBmsSgKXdrN1egZf5sqe1TMai9K1rChYNDJgjq7aD");
+// Sol.College devnet lab deployment (off by default).
+#[cfg(feature = "solcollege-devnet")]
+declare_id!("2TxjisCZWZTD2puV7TW9f1y33vC36MmAD2sAMyVsGK6j");
 
 #[cfg(not(feature = "no-entrypoint"))]
 security_txt! {

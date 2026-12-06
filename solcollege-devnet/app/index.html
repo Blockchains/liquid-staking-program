@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marinade Liquid Staking on Devnet · Sol.College</title>
+<meta name="description" content="Stake SOL for mSOL, unstake instantly or with a delayed ticket, and provide unstake liquidity on Sol.College's own Devnet deployment of Marinade's liquid-staking program.">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<main class="wrap">
+  <header class="center">
+    <h1>Marinade Liquid Staking on Devnet</h1>
+    <p class="sub">Marinade's liquid-staking program, deployed by Sol.College on Solana Devnet. <a href="/explore/marinade/">Read the lesson</a></p>
+  </header>
+  <section class="card">
+    <h2>Pool state</h2>
+    <dl class="grid">
+      <dt>mSOL price</dt><dd data-testid="price" class="mono">loading…</dd>
+      <dt>SOL under control</dt><dd data-testid="tvl" class="mono">…</dd>
+      <dt>Staked with validators</dt><dd data-testid="staked" class="mono">…</dd>
+      <dt>Reserve (not yet staked)</dt><dd data-testid="reserve" class="mono">…</dd>
+      <dt>mSOL supply</dt><dd data-testid="supply" class="mono">…</dd>
+      <dt>Unstake pool SOL</dt><dd data-testid="liq-sol" class="mono">…</dd>
+      <dt>Unstake pool mSOL</dt><dd data-testid="liq-msol" class="mono">…</dd>
+      <dt>Instant-unstake fee now</dt><dd data-testid="fee" class="mono">…</dd>
+      <dt>Epoch</dt><dd data-testid="epoch" class="mono">…</dd>
+    </dl>
+    <p class="small break">Program <a id="prog-link" class="mono"></a> · state <a id="state-link" class="mono"></a> · validator <a id="val-link" class="mono"></a></p>
+  </section>
+  <section class="card" id="wallet-card">
+    <div id="connect-area" class="center"><button id="connect" class="btn">Connect Wallet</button><div id="wallet-list" class="list" hidden></div></div>
+    <div id="account" hidden>
+      <dl class="grid"><dt>Wallet</dt><dd class="mono break" data-testid="wallet"></dd><dt>SOL</dt><dd class="mono" data-testid="bal-sol"></dd><dt>mSOL</dt><dd class="mono" data-testid="bal-msol"></dd><dt>mSOL worth</dt><dd class="mono" data-testid="msol-worth">–</dd></dl>
+      <p class="small">Needs Devnet SOL: <a href="https://faucet.solana.com" target="_blank" rel="noopener">faucet.solana.com</a>.</p>
+    </div>
+  </section>
+  <section class="card" id="stake-card" hidden>
+    <h2>1 · Stake SOL for mSOL</h2>
+    <p class="small">Your SOL goes to the reserve (or buys mSOL out of the unstake pool) and is delegated to validators by the crank. mSOL's price rises as staking rewards come in.</p>
+    <label class="field"><span>SOL to stake</span><input id="stake-amt" aria-label="Stake amount" inputmode="decimal" placeholder="e.g. 0.1" autocomplete="off"></label>
+    <p class="small" id="stake-quote" data-testid="stake-quote">Enter an amount to see the mSOL you get.</p>
+    <button id="stake" class="btn wide">Stake</button>
+  </section>
+  <section class="card" id="unstake-card" hidden>
+    <h2>2 · Unstake mSOL</h2>
+    <p class="small">Instant: swap mSOL for SOL from the unstake pool and pay its fee. Delayed: burn mSOL for a ticket worth the full SOL value, claimable after the next epoch boundary.</p>
+    <label class="field"><span>mSOL to unstake</span><input id="unstake-amt" aria-label="Unstake amount" inputmode="decimal" placeholder="e.g. 0.05" autocomplete="off"></label>
+    <p class="small" id="unstake-quote" data-testid="unstake-quote">Enter an amount to compare both ways out.</p>
+    <button id="liquid" class="btn wide">Unstake now (pay fee)</button>
+    <button id="delayed" class="btn wide alt">Order delayed unstake (ticket)</button>
+  </section>
+  <section class="card" id="tickets-card" hidden>
+    <h2>3 · Your unstake tickets</h2>
+    <div id="tickets" data-testid="tickets" class="list"><p class="small">No tickets yet.</p></div>
+  </section>
+  <section class="card" id="lp-card" hidden>
+    <h2>4 · Provide unstake liquidity</h2>
+    <p class="small">The unstake pool pays instant unstakers in SOL and keeps their mSOL. LP tokens are your share of its SOL + mSOL and of 75% of the fees (25% goes to the treasury).</p>
+    <dl class="grid"><dt>Your LP</dt><dd class="mono" data-testid="lp-bal">0</dd><dt>Pool share</dt><dd class="mono" data-testid="lp-share">0%</dd><dt>Worth</dt><dd class="mono" data-testid="lp-worth">–</dd></dl>
+    <label class="field"><span>SOL to add</span><input id="lp-amt" aria-label="Liquidity SOL amount" inputmode="decimal" placeholder="e.g. 0.05" autocomplete="off"></label>
+    <button id="add-liq" class="btn wide">Add liquidity</button>
+    <label class="field"><span>Percent of LP to remove</span><input id="wd-pct" aria-label="Percent of LP to remove" inputmode="decimal" placeholder="e.g. 50" autocomplete="off"></label>
+    <button id="remove-liq" class="btn wide">Remove liquidity</button>
+  </section>
+  <section class="card"><h2>Status</h2><p data-testid="status" id="status" class="break small">Ready.</p></section>
+  <footer class="center small">Devnet only. Transactions are built from the program's IDL with @coral-xyz/anchor 0.32.1 and @solana/web3.js 1.98.4. Source: <a href="https://github.com/Blockchains/liquid-staking-program/tree/sol-college-devnet/solcollege-devnet">Blockchains/liquid-staking-program</a>.</footer>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
